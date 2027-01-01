@@ -13,6 +13,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { DishDetailModal } from './components/DishDetailModal';
 import { SearchModal } from './components/SearchModal';
 import { VideoModal } from './components/VideoModal';
+import { QuickCheckoutPanel } from './components/QuickCheckoutPanel';
 
 const CART_STORAGE_KEY = 'chopstix_cart_v1';
 
@@ -24,6 +25,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const [inspectedDish, setInspectedDish] = useState<Dish | null>(null);
+  const [quickCheckoutDish, setQuickCheckoutDish] = useState<Dish | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
@@ -144,7 +146,12 @@ export default function App() {
         <HeroSection
           dishes={SIGNATURE_DISHES}
           activeIndex={heroIndex}
+          isCheckoutOpen={quickCheckoutDish !== null}
           onChangeIndex={setHeroIndex}
+          onSelectDishForCheckout={(dish, idx) => {
+            setHeroIndex(idx);
+            setQuickCheckoutDish(dish);
+          }}
           onOrderNow={handleOrderNow}
           onWatchVideo={() => setVideoOpen(true)}
           onInspectDish={setInspectedDish}
@@ -211,6 +218,12 @@ export default function App() {
         isOpen={videoOpen}
         onClose={() => setVideoOpen(false)}
         onOrderNow={handleOrderNow}
+      />
+
+      {/* Hero Item Quick Checkout Panel (slides right on desktop, bottom sheet on mobile) */}
+      <QuickCheckoutPanel
+        dish={quickCheckoutDish}
+        onClose={() => setQuickCheckoutDish(null)}
       />
 
       {/* Subtle Add-to-Cart Toast Feedback */}

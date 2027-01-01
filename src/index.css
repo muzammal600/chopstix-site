@@ -66,6 +66,34 @@
   animation: cardProgress 2000ms linear forwards;
 }
 
+@keyframes checkoutSlideInDesktop {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes checkoutSlideUpMobile {
+  0% {
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-checkout-panel {
+  animation: checkoutSlideUpMobile 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (min-width: 768px) {
+  .animate-checkout-panel {
+    animation: checkoutSlideInDesktop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
 @keyframes heroFloat {
   0%, 100% {
     transform: translate3d(0, 0, 0);
