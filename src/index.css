@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-brand-red: #EF1717;
+  --color-brand-red-dark: #D21212;
+  --color-brand-black: #111111;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #111111;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #EF1717;
+    outline-offset: 2px;
+  }
+}
+
+/* Seamless white-background cutout blend for isolated studio food photography */
+.food-cutout {
+  mix-blend-mode: multiply;
+  filter: brightness(1.03) contrast(1.05);
+}
+
+/* Smooth hero dish slider keyframes (crisp 600ms glide for 2s auto-slide) */
+@keyframes dishEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(34px, 10px, 0) scale(0.9) rotate(2.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.animate-dish-enter {
+  animation: dishEnter 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cardProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-card-progress {
+  transform-origin: left center;
+  animation: cardProgress 2000ms linear forwards;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes garnishDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-14deg);
+  }
+  50% {
+    transform: translate3d(5px, -12px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes garnishDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+  50% {
+    transform: translate3d(-6px, 10px, 0) rotate(24deg);
+  }
+}
+
+@keyframes garnishDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4px, -8px, 0) scale(1.08);
+  }
+}
+
+.animate-garnish-a {
+  animation: garnishDriftA 6s ease-in-out infinite;
+}
+
+.animate-garnish-b {
+  animation: garnishDriftB 7.2s ease-in-out infinite;
+}
+
+.animate-garnish-c {
+  animation: garnishDriftC 5.2s ease-in-out infinite;
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scaleX(0.95);
+  }
+  45% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-4px, -42px, 0) scaleX(1.2);
+  }
+}
+
+.animate-steam-1 {
+  animation: steamRise 3.8s ease-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamRise 4.4s ease-out 1.2s infinite;
+}
+
+.animate-steam-3 {
+  animation: steamRise 4.1s ease-out 2.3s infinite;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dish-enter,
+  .animate-hero-float,
+  .animate-garnish-a,
+  .animate-garnish-b,
+  .animate-garnish-c,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

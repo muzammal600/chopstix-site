@@ -1,0 +1,6 @@
+{
+  "name": "CHOPSTIX — Authentic Chinese Restaurant",
+  "description": "Premium minimalist Chinese restaurant website featuring wok-fired signature dishes, interactive food slider, gallery, and online ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
